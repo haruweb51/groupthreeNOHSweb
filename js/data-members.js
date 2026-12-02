@@ -5,7 +5,7 @@ const WEBSITE_MEMBERS = [
   { photo: "assets/images/members/member-01.jpg", name: "Damien Christian Paul B. Ramos", role: "Project Coordinator", description: "", contribution: "Coordinated the team, Created the website." },
   { photo: "assets/images/members/member-02.jpg", name: "Arabella Villar Salvani", role: "Project Leader", description: "", contribution: "Leading the team, Designer, Reporter." },
   { photo: "assets/images/members/member-03.jpg", name: "Aldred Bryan T. Lopo", role: "Project Videographer", description: "", contribution: "Banner Model, Videographing." },
-  { photo: "assets/images/members/member-04.jpg", name: "Michael I. Blancada", role: "Project Videographer", description: "", contribution: "Videographing, Photographing, Reporter." },
+  { photo: "assets/images/members/member-04.jpg", name: "Michael I. Blancada", role: "Project Videographer", description: "", contribution: "Videographing, Photographing." },
   { photo: "assets/images/members/member-05.jpg", name: "Monica R. Vargas", role: "Project Researcher", description: "", contribution: "Banner Model, Researching Information, Video Editing." }
 ];
 
