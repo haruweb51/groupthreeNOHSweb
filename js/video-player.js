@@ -8,8 +8,17 @@
   let url = null;
   const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
   function load(src, t, d) { msg.hidden = true; v.src = src; v.load(); title.textContent = t; desc.textContent = d; play.textContent = "Play"; }
-  load(V.src, V.title, V.description);
-  v.addEventListener("error", () => { msg.hidden = false; msg.textContent = "This video could not be played. Check that the file exists at " + V.src + " and that the name in js/site-config.js matches it exactly. Browsers play MP4 with H.264 video and AAC audio best."; });
+  const sources = [V.src].concat(V.fallbacks || []); let si = 0, userFile = false;
+  load(sources[0], V.title, V.description);
+  v.addEventListener("error", () => {
+    if (!userFile && si < sources.length - 1) { si++; v.src = sources[si]; v.load(); return; }   // try the next backup file name
+    msg.hidden = false; msg.textContent = "Checking the video...";
+    // Find out WHY it failed: missing file (404) or a file this browser cannot play
+    Promise.all(sources.map(s => fetch(s, { method: "HEAD" })
+      .then(r => s + " -> " + (r.status === 404 ? "NOT FOUND (404)" : r.ok ? "found, but this browser cannot play it" : "error " + r.status))
+      .catch(() => s + " -> could not be checked")))
+      .then(list => { msg.textContent = "This video could not be played. " + list.join("  |  ") + ". Upload the file to assets/videos/ on your hosting (names are case-sensitive) and use MP4 with H.264 video and AAC audio."; });
+  });
   play.onclick = () => (v.paused ? v.play() : v.pause());
   v.onclick = play.onclick;
   v.addEventListener("play", () => (play.textContent = "Pause")); v.addEventListener("pause", () => (play.textContent = "Play"));
@@ -20,6 +29,7 @@
   mute.onclick = () => { v.muted = !v.muted; mute.textContent = v.muted ? "Unmute" : "Mute"; };
   fs.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : (p.requestFullscreen || p.webkitRequestFullscreen).call(p));
   if (file) file.onchange = () => {
+    userFile = true;
     const f = file.files[0]; if (!f) return;
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(f); load(url, f.name, "Playing a video from your device."); v.play().catch(() => {});
