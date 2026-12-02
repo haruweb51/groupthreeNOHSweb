@@ -1,5 +1,5 @@
 /* VIDEO-PLAYER.JS - custom HTML5 player. Default video: SCHOOL_CONFIG.video.src
-   Add your video by putting it in assets/videos/ (see video.src in js/site-config.js). */
+   Add your video by putting it in assets/videos/ and setting video.src in js/site-config.js. */
 (function () {
   const p = document.getElementById("player"); if (!p) return;
   const v = p.querySelector("video"), $ = s => p.querySelector(s), V = SCHOOL_CONFIG.video;
@@ -9,7 +9,7 @@
   const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
   function load(src, t, d) { msg.hidden = true; v.src = src; v.load(); title.textContent = t; desc.textContent = d; play.textContent = "Play"; }
   load(V.src, V.title, V.description);
-  v.addEventListener("error", () => { msg.hidden = false; msg.textContent = "This video could not be played. Add a video at " + V.src + ", or upload one from your device. Playback depends on your browser's codec support (MP4/H.264 works almost everywhere)."; });
+  v.addEventListener("error", () => { msg.hidden = false; msg.textContent = "This video could not be played. Check that the file exists at " + V.src + " and that the name in js/site-config.js matches it exactly. Browsers play MP4 with H.264 video and AAC audio best."; });
   play.onclick = () => (v.paused ? v.play() : v.pause());
   v.onclick = play.onclick;
   v.addEventListener("play", () => (play.textContent = "Pause")); v.addEventListener("pause", () => (play.textContent = "Play"));
