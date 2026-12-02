@@ -88,9 +88,11 @@ footerDescription: "Tatakprobinysa! Culture of Excellence",
 
   /* Featured video on the homepage */
   video: {
-    // DEFAULT VIDEO PATH. This must match the file name inside assets/videos/ EXACTLY (spelling, spaces, capitals, .mp4).
-    // Tip: rename your video to school-introduction.mp4 and use that name here for a simpler, safer file name.
-    src: "assets/videos/88370815-d68d-4738-b3ad-e1380b524a7e (1).mp4",
+    // DEFAULT VIDEO PATH. Must match the file in assets/videos/ EXACTLY (spelling, capitals, .mp4).
+    // Web servers like Vercel are CASE-SENSITIVE: School-Introduction.mp4 is NOT school-introduction.mp4.
+    src: "assets/videos/school-introduction.mp4",
+    // Backup file names. If the first file is missing, the player tries these in order.
+    fallbacks: ["assets/videos/88370815-d68d-4738-b3ad-e1380b524a7e (1).mp4"],
     title: "School Introduction Video",
     description: "A short video of NOHS."
   },
