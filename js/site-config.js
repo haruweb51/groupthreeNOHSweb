@@ -90,7 +90,7 @@ footerDescription: "Tatakprobinysa! Culture of Excellence",
   video: {
     // DEFAULT VIDEO PATH. This must match the file name inside assets/videos/ EXACTLY (spelling, spaces, capitals, .mp4).
     // Tip: rename your video to school-introduction.mp4 and use that name here for a simpler, safer file name.
-    src: "assets/videos/school-introduction.mp4",
+    src: "assets/videos/88370815-d68d-4738-b3ad-e1380b524a7e (1).mp4",
     title: "School Introduction Video",
     description: "A short video of NOHS."
   },
