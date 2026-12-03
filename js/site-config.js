@@ -25,7 +25,7 @@ const SCHOOL_CONFIG = {
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Negros+Occidental+High+School,+Bacolod+City,+Philippines",
 
   tagline: "Tatakprobinsyal! Culture of Excellence.",
-footerDescription: "Tatakprobinysa! Culture of Excellence",
+footerDescription: "Tatakprobinysal! Culture of Excellence",
 
   contact: {
     address: "Araneta Avenue / Araneta–Libertad (Barangay 39), Bacolod City, 6100 Negros Occidental, Philippines",
