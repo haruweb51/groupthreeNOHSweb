@@ -24,7 +24,7 @@ const SCHOOL_CONFIG = {
   googleMaps: "https://www.google.com/maps?q=Negros+Occidental+High+School,+Bacolod+City,+Philippines&output=embed",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Negros+Occidental+High+School,+Bacolod+City,+Philippines",
 
-  tagline: "Tatakprobinsya! Culture of Excellence.",
+  tagline: "Tatakprobinsyal! Culture of Excellence.",
 footerDescription: "Tatakprobinysa! Culture of Excellence",
 
   contact: {
